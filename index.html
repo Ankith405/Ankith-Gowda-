@@ -53,10 +53,10 @@
   .btn.ghost:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);}
   .hero-figure{position:relative;margin:0;}
   .hero-figure::before{content:"";position:absolute;left:12%;right:8%;top:18%;bottom:6%;background:radial-gradient(closest-side,rgba(42,85,229,.35),transparent);filter:blur(30px);}
-  .hero-figure img{position:relative;width:118%;max-width:none;margin-left:-4%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:rise .9s cubic-bezier(.2,.7,.2,1) both;}
+  .hero-figure img{position:relative;height:auto;width:100%;border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:rise .9s cubic-bezier(.2,.7,.2,1) both;}
   @media (max-width:900px){.hero-figure img{width:100%;margin:0;}}
   @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98);}to{opacity:1;transform:none;}}
-  .hero-figure figcaption{position:relative;font-size:13px;color:var(--hero-muted);text-align:right;margin-top:-8px;}
+  .hero-figure figcaption{position:relative;font-size:13px;color:var(--hero-muted);text-align:right;margin-top:10px;}
   .index{position:relative;border-top:1px solid rgba(255,255,255,.12);}
   .index ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));}
   @media (max-width:980px){.index ol{grid-template-columns:repeat(4,minmax(0,1fr));}}
@@ -81,8 +81,8 @@
         </div>
       </div>
       <figure class="hero-figure">
-        <img src="img/frame-iso.webp" width="1400" height="782" alt="Rendered generative quadcopter frame with organic, branching arms">
-        <figcaption>Generative quadcopter frame, rendered from the print file</figcaption>
+        <img src="img/hero-drone.webp" width="1800" height="932" alt="Concept render of a quadcopter built on an organic, generatively designed frame">
+        <figcaption>Generative quad frame, concept render</figcaption>
       </figure>
     </div>
     <nav class="index" aria-label="Projects">
@@ -139,6 +139,12 @@
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g-slide.studio{background:radial-gradient(120% 90% at 50% 35%,#2a313a,#161b21);}}
   :root[data-theme="dark"] .g-slide.studio{background:radial-gradient(120% 90% at 50% 35%,#2a313a,#161b21);}
   .g-slide.plain{background:#fff;}
+  .g-slide.fill{background:#1c2230;}
+  .g-slide.fill img{width:100%;height:100%;max-height:none;object-fit:cover;padding:0;}
+  .g-cap.swap{animation:capin .32s ease-out;}
+  @keyframes capin{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+  .bar .fill{transition:width 1s cubic-bezier(.2,.7,.2,1);}
+  @media (prefers-reduced-motion:reduce){.g-cap.swap,.hero-figure img{animation:none;}.bar .fill{transition:none;}}
   .g-slide img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;padding:18px;box-sizing:border-box;}
   .g-slide.plain img{padding:10px;}
   .g-bar{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:14px 16px;border-top:1px solid var(--line);}
@@ -189,16 +195,18 @@
           <p>A matched propeller and outrunner motor for a payload-efficient, high-endurance UAV. I lead the propeller's aerodynamic design and work with the team on the motor, which has gone through several printed fit-check builds.</p>
           <ul>
             <li>Designing a 16 to 18 inch two-blade propeller, iterating blade geometry in Fusion 360 and SolidWorks against efficiency targets.</li>
-            <li>Co-designing a custom BLDC motor with a 300 to 900 KV range under evaluation. The first 3D-printed rotor prototype is built, and electrical and bench testing are scheduled next.</li>
+            <li>Co-designing the 7209, an 18-slot, 20-pole outrunner (about 400 KV) that turns a 16-inch propeller directly on 4S, built from parts available in India. It has been through several printed prototype iterations, and bench testing on our own thrust stand starts in late December.</li>
           </ul>
           <p class="tools"><b>Tools</b>Fusion 360, SolidWorks, FEMM, XFLR5</p>
         </div>
         <div class="motor-media"><div class="gallery" data-gallery style="--ratio:5/4">
-<div class="g-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Motor and rotor builds">
-<figure class="g-slide studio" data-title="v1.4 printed parts, exploded" data-text="Rotor cap, magnet ring, stator, base hub and shaft, each printed as its own part for fit checks."><img src="img/motor-exploded.webp" width="726" height="1210" alt="Exploded view of the printed motor parts" loading="lazy"></figure>
-<figure class="g-slide studio" data-title="Rotor cap" data-text="The v1.4 rotor cap, printed in PETG."><img src="img/motor-cap.webp" width="900" height="900" alt="Printed rotor cap seen from above" loading="lazy"></figure>
-<figure class="g-slide studio" data-title="Ring magnet holder" data-text="Holds the ring magnet in the rotor. Printed in PLA."><img src="img/motor-magnet-holder.webp" width="900" height="900" alt="Printed ring magnet holder" loading="lazy"></figure>
-<figure class="g-slide studio" data-title="Practice stator" data-text="A spare stator printed to rehearse the winding before the real one."><img src="img/motor-practice-stator.webp" width="900" height="900" alt="Practice stator for winding" loading="lazy"></figure>
+<div class="g-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Motor 7209 design and printed builds">
+<figure class="g-slide plain" data-title="Motor 7209: design render" data-text="An 18-slot, 20-pole outrunner sized to turn a 16-inch propeller directly on 4S, with no gearbox."><img src="img/motor-7209-hero.webp" width="1200" height="1004" alt="Render of the 7209 outrunner motor with its swept-vane rotor bell" loading="lazy"></figure>
+<figure class="g-slide plain" data-title="Rotor lifted off the stator" data-text="Forty NdFeB magnets sit on a steel back-iron ring inside the bell, around an 18-tooth silicon-steel stator wound in copper."><img src="img/motor-7209-exploded.webp" width="1200" height="807" alt="Exploded view with the rotor bell lifted off the wound stator, and a close-up of the copper windings" loading="lazy"></figure>
+<figure class="g-slide plain" data-title="Cross-section: 18 coils, 40 magnets" data-text="Two small block magnets per pole keep the rotor buildable from parts available in India."><img src="img/motor-7209-section.webp" width="1200" height="889" alt="Cross-section showing 18 copper coils inside a ring of magnets" loading="lazy"></figure>
+<figure class="g-slide plain" data-title="Underside" data-text="Four M4 heat-set inserts for mounting, with twin sealed 608 bearings on an 8 mm hardened shaft."><img src="img/motor-7209-underside.webp" width="1000" height="645" alt="Underside of the motor showing the stator, mounting inserts and bearing" loading="lazy"></figure>
+<figure class="g-slide plain" data-title="Printed prototypes, V1 to current" data-text="A real photo of the printed parts from each iteration, latest at the top and V1 at the bottom."><img src="img/motor-prototypes.webp" width="1200" height="842" alt="Photo of printed motor prototype parts laid out in rows, one row per iteration" loading="lazy"></figure>
+<figure class="g-slide studio" data-title="v1.4 printed parts, exploded" data-text="Rotor cap, magnet ring, stator, base hub and shaft, each printed as its own part for fit checks."><img src="img/motor-exploded.webp" width="726" height="1210" alt="Exploded view of the printed v1.4 motor parts" loading="lazy"></figure>
 <figure class="g-slide studio" data-title="Stator inside the magnet ring" data-text="Checking that the stator teeth sit inside the magnet ring around the shaft."><img src="img/motor-assembled.webp" width="900" height="676" alt="Stator teeth seated inside the magnet ring around the shaft" loading="lazy"></figure>
 <figure class="g-slide studio" data-title="v1.5 one-piece rotor bell" data-text="In v1.5 the rotor bell is printed as a single part."><img src="img/motor-bell.webp" width="800" height="609" alt="One-piece printed rotor bell" loading="lazy"></figure>
 </div>
@@ -223,7 +231,7 @@
       </div>
       <dl class="facts">
         <div><dt>16 to 18 in</dt><dd>Two-blade propeller diameter range</dd></div>
-        <div><dt>300 to 900 KV</dt><dd>Motor speed constant range under evaluation</dd></div>
+        <div><dt>18N20P, ~400 KV</dt><dd>Motor 7209 design values, not yet bench tested</dd></div>
         <div><dt>Re 50k to 250k</dt><dd>Reynolds range covered in the XFLR5 polars</dd></div>
       </dl>
     </section>
@@ -242,10 +250,16 @@
           </ul>
           <p class="tools"><b>Tools</b>Python, GPU compute, Fusion 360 Generative Design</p>
         </div>
-        <div class="gallery" data-gallery style="--ratio:5/4">
-<div class="g-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Generative frame views">
-<figure class="g-slide studio" data-title="Generative frame, isometric" data-text="Rendered from the print file: four arms grown around the motor, battery and flight-controller placement."><img src="img/frame-iso.webp" width="1400" height="782" alt="Isometric render of the generative quadcopter frame" loading="lazy"></figure>
-<figure class="g-slide studio" data-title="Top view, study 3" data-text="The central battery bay and four arms from above."><img src="img/frame-top.webp" width="900" height="900" alt="Top view of the frame showing four arms and a central battery bay" loading="lazy"></figure>
+        <div class="gallery" data-gallery style="--ratio:16/10">
+<div class="g-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Generative frame renders">
+<figure class="g-slide fill" data-title="Concept render: fully built" data-text="The frame with motors, 10-inch props, battery, flight controller and GPS mast. Parts around the frame are simplified stand-ins."><img src="img/frame-assembly.webp" width="1400" height="875" alt="Concept render of the generative quad frame fully built with motors, propellers, battery, flight controller and GPS mast" loading="lazy"></figure>
+<figure class="g-slide fill" data-title="Low angle, graphite finish" data-text="The same build in a dark finish. Orange marks the regions the optimizer was told to keep solid."><img src="img/frame-low-assembly.webp" width="1400" height="875" alt="Low-angle concept render of the built drone in graphite" loading="lazy"></figure>
+<figure class="g-slide fill" data-title="Frame with motors" data-text="Motor pads, the flight-controller deck and the feet were fixed. Everything between them was grown by the optimizer."><img src="img/frame-motors-dark.webp" width="1400" height="875" alt="Frame with four motors mounted, on a dark background" loading="lazy"></figure>
+<figure class="g-slide fill" data-title="Arm node close-up" data-text="Members branch and thicken where load paths meet, much like bone."><img src="img/frame-node.webp" width="1400" height="875" alt="Close-up of an arm node where members branch toward the motor pad" loading="lazy"></figure>
+<figure class="g-slide fill" data-title="Studio view" data-text="Study 3 was the selected result: minimum mass at a safety factor of 2."><img src="img/frame-motors-studio.webp" width="1400" height="875" alt="Grey frame with motors on a light studio background" loading="lazy"></figure>
+<figure class="g-slide fill" data-title="Top plan" data-text="Four arms and the central deck seen from above."><img src="img/frame-top-plan.webp" width="1400" height="875" alt="Top plan view of the frame" loading="lazy"></figure>
+<figure class="g-slide fill" data-title="Side view, assembled" data-text="Landing feet grow straight out of the arms, so there is no separate landing gear."><img src="img/frame-underside.webp" width="1400" height="875" alt="Side view of the built drone from below" loading="lazy"></figure>
+<figure class="g-slide studio" data-title="From the print file" data-text="Rendered directly from the 3MF that goes to the printer."><img src="img/frame-iso.webp" width="1400" height="782" alt="Plain render of the frame from the print file" loading="lazy"></figure>
 </div>
 <div class="g-bar"><div class="g-cap" aria-live="polite"><h4></h4><p></p></div><div class="g-ctl"><button type="button" class="g-prev" aria-label="Previous image">&#8249;</button><span class="g-count"></span><button type="button" class="g-next" aria-label="Next image">&#8250;</button></div></div>
 </div>
@@ -543,6 +557,8 @@ let current = 150;
 const seg = document.getElementById('reSeg');
 RES.forEach(r => { const b=document.createElement('button'); b.type='button'; b.textContent=r+'k'; b.setAttribute('aria-pressed', String(r===current)); b.addEventListener('click',()=>{ current=r; seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); drawPolar(); }); seg.appendChild(b); });
 function series(foil, re){ const d=XF[foil][re]; return d.a.map((a,i)=>[a, d.cl[i]/d.cd[i]]); }
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function drawIn(p,ms){ if(RM||!p.getTotalLength) return; const L=p.getTotalLength(); p.style.strokeDasharray=L; p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:ms||900,easing:'cubic-bezier(.3,.6,.2,1)'}).onfinish=()=>{p.style.strokeDasharray='';}; }
 function drawPolar(){
   svg.replaceChildren();
   const W=640,H=300,L=44,R=14,T=12,B=34;
@@ -555,7 +571,7 @@ function drawPolar(){
   const out=[];
   [['4412','--cobalt'],['4415','--copper']].forEach(([f,c])=>{
     const s=series(f,current).filter(p=>p[0]>=xmin&&p[0]<=xmax);
-    el('path',{d:s.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(Math.max(ymin,Math.min(ymax,p[1]))).toFixed(1)).join(' '),fill:'none',stroke:css(c),'stroke-width':2.4,'stroke-linejoin':'round'},svg);
+    const pl=el('path',{d:s.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(Math.max(ymin,Math.min(ymax,p[1]))).toFixed(1)).join(' '),fill:'none',stroke:css(c),'stroke-width':2.4,'stroke-linejoin':'round'},svg); if(polarSeen) drawIn(pl,700);
     let best=s[0]; s.forEach(p=>{ if(p[1]>best[1]) best=p; });
     el('circle',{cx:X(best[0]),cy:Y(best[1]),r:5,fill:css('--card'),stroke:css(c),'stroke-width':2.4},svg);
     const clmax=Math.max(...XF[f][current].cl);
@@ -564,6 +580,7 @@ function drawPolar(){
   el('text',{x:L+4,y:T+12,'font-size':12,fill:muted},svg,'L/D, Re '+current+',000');
   document.getElementById('readout').innerHTML=out.join('');
 }
+let polarSeen=false;
 drawPolar();
 
 // mAP sparkline
@@ -575,7 +592,7 @@ drawPolar();
   [1,10,20,30,40,50].forEach(e=>el('text',{x:X(e-1),y:H-6,'text-anchor':'middle','font-size':11,fill:muted},s,e));
   const d=MAP.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
   el('path',{d:d+` L${X(MAP.length-1)} ${Y(0)} L${X(0)} ${Y(0)} Z`,fill:c,opacity:.12},s);
-  el('path',{d,fill:'none',stroke:c,'stroke-width':2.2,'stroke-linejoin':'round'},s);
+  const sp=el('path',{d,fill:'none',stroke:c,'stroke-width':2.2,'stroke-linejoin':'round'},s); s._line=sp;
   el('circle',{cx:X(MAP.length-1),cy:Y(MAP[MAP.length-1]),r:4.5,fill:c},s);
   el('text',{x:X(MAP.length-1)-8,y:Y(MAP[MAP.length-1])-10,'text-anchor':'end','font-size':12,'font-weight':700,fill:css('--ink')},s,'0.41 at epoch 50');
 })();
@@ -592,7 +609,7 @@ document.querySelectorAll('[data-gallery]').forEach(g=>{
   const tr=g.querySelector('.g-track'), sl=[...tr.children], h=g.querySelector('.g-cap h4'), p=g.querySelector('.g-cap p'),
         c=g.querySelector('.g-count'), pv=g.querySelector('.g-prev'), nx=g.querySelector('.g-next');
   let cur=-1;
-  const show=i=>{ if(i===cur) return; cur=i; h.textContent=sl[i].dataset.title; p.textContent=sl[i].dataset.text;
+  const show=i=>{ if(i===cur) return; const cp=h.parentNode; cp.classList.remove('swap'); void cp.offsetWidth; if(cur>=0) cp.classList.add('swap'); cur=i; h.textContent=sl[i].dataset.title; p.textContent=sl[i].dataset.text;
     c.textContent=(i+1)+' / '+sl.length; pv.disabled=i===0; nx.disabled=i===sl.length-1; };
   const idx=()=>Math.max(0,Math.min(sl.length-1,Math.round(tr.scrollLeft/tr.clientWidth)));
   const go=i=>tr.scrollTo({left:i*tr.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -601,6 +618,20 @@ document.querySelectorAll('[data-gallery]').forEach(g=>{
   tr.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);} });
   show(0);
 });
+
+// draw charts in once when they first scroll into view
+(function(){
+  const bars=[...document.querySelectorAll('.bar .fill')];
+  if(!RM){ bars.forEach(b=>{ b.dataset.w=b.style.width; b.style.width='0'; }); }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target);
+    const t=e.target;
+    if(t.id==='polar'){ polarSeen=true; t.querySelectorAll('path').forEach(p=>drawIn(p,1000)); }
+    else if(t.id==='spark'){ if(t._line) drawIn(t._line,1100); }
+    else if(t.classList.contains('bars')){ t.querySelectorAll('.fill').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w||b.style.width,i*120)); }
+  }),{threshold:.4});
+  ['polar','spark'].forEach(id=>{const n=document.getElementById(id); if(n) io.observe(n);});
+  document.querySelectorAll('.bars').forEach(n=>io.observe(n));
+})();
 </script>
 </body>
 </html>
