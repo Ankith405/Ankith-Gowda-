@@ -129,6 +129,28 @@
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .panel.studio{background:radial-gradient(120% 90% at 50% 35%,#2a313a,#161b21);}}
   :root[data-theme="dark"] .panel.studio{background:radial-gradient(120% 90% at 50% 35%,#2a313a,#161b21);}
   .panel figcaption,.cap{font-size:14px;color:var(--muted);padding:12px 16px;border-top:1px solid var(--line);background:var(--card);}
+
+  .gallery{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;}
+  .g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
+  .g-track::-webkit-scrollbar{display:none;}
+  .g-track:focus-visible{outline:2px solid var(--cobalt);outline-offset:-2px;}
+  .g-slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:var(--ratio,5/4);margin:0;display:grid;place-items:center;}
+  .g-slide.studio{background:radial-gradient(120% 90% at 50% 35%,#f8f9fb,#dfe3e8);}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g-slide.studio{background:radial-gradient(120% 90% at 50% 35%,#2a313a,#161b21);}}
+  :root[data-theme="dark"] .g-slide.studio{background:radial-gradient(120% 90% at 50% 35%,#2a313a,#161b21);}
+  .g-slide.plain{background:#fff;}
+  .g-slide img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;padding:18px;box-sizing:border-box;}
+  .g-slide.plain img{padding:10px;}
+  .g-bar{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:14px 16px;border-top:1px solid var(--line);}
+  .g-cap{min-height:4.6em;min-width:0;}
+  .g-cap h4{margin:0 0 3px;font-size:15px;}
+  .g-cap p{margin:0;font-size:14px;color:var(--muted);line-height:1.45;}
+  .g-ctl{display:flex;align-items:center;gap:8px;flex:none;}
+  .g-ctl button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;}
+  .g-ctl button:hover:not(:disabled){border-color:var(--cobalt);color:var(--cobalt);}
+  .g-ctl button:disabled{opacity:.35;cursor:default;}
+  .g-ctl button:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}
+  .g-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center;}
   .media-stack{display:grid;gap:16px;}
   .media-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;}
   @media (max-width:560px){.media-two{grid-template-columns:1fr;}}
@@ -137,7 +159,7 @@
   <div class="wrap">
 
 <style>
-  .motor-media{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start;}
+  .motor-media{min-width:0;align-self:start;}
   @media (max-width:560px){.motor-media{grid-template-columns:1fr;}}
   .motor-media .panel.tall img{padding:28px 20px;}
   .motor-media .panel img{padding:18px;}
@@ -171,13 +193,17 @@
           </ul>
           <p class="tools"><b>Tools</b>Fusion 360, SolidWorks, FEMM, XFLR5</p>
         </div>
-        <div class="motor-media">
-          <figure class="panel studio tall"><img src="img/motor-exploded.webp" width="726" height="1210" alt="Exploded view of the printed motor parts: rotor cap, magnet ring, stator, base hub and shaft"><figcaption>v1.4 printed parts, exploded</figcaption></figure>
-          <div class="media-stack">
-            <figure class="panel studio"><img src="img/motor-assembled.webp" width="900" height="676" alt="Stator with its teeth seated inside the magnet ring around the shaft"><figcaption>Stator inside the magnet ring</figcaption></figure>
-            <figure class="panel studio"><img src="img/motor-bell.webp" width="800" height="609" alt="One-piece printed rotor bell"><figcaption>v1.5 one-piece rotor bell</figcaption></figure>
-          </div>
-        </div>
+        <div class="motor-media"><div class="gallery" data-gallery style="--ratio:5/4">
+<div class="g-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Motor and rotor builds">
+<figure class="g-slide studio" data-title="v1.4 printed parts, exploded" data-text="Rotor cap, magnet ring, stator, base hub and shaft, each printed as its own part for fit checks."><img src="img/motor-exploded.webp" width="726" height="1210" alt="Exploded view of the printed motor parts" loading="lazy"></figure>
+<figure class="g-slide studio" data-title="Rotor cap" data-text="The v1.4 rotor cap, printed in PETG."><img src="img/motor-cap.webp" width="900" height="900" alt="Printed rotor cap seen from above" loading="lazy"></figure>
+<figure class="g-slide studio" data-title="Ring magnet holder" data-text="Holds the ring magnet in the rotor. Printed in PLA."><img src="img/motor-magnet-holder.webp" width="900" height="900" alt="Printed ring magnet holder" loading="lazy"></figure>
+<figure class="g-slide studio" data-title="Practice stator" data-text="A spare stator printed to rehearse the winding before the real one."><img src="img/motor-practice-stator.webp" width="900" height="900" alt="Practice stator for winding" loading="lazy"></figure>
+<figure class="g-slide studio" data-title="Stator inside the magnet ring" data-text="Checking that the stator teeth sit inside the magnet ring around the shaft."><img src="img/motor-assembled.webp" width="900" height="676" alt="Stator teeth seated inside the magnet ring around the shaft" loading="lazy"></figure>
+<figure class="g-slide studio" data-title="v1.5 one-piece rotor bell" data-text="In v1.5 the rotor bell is printed as a single part."><img src="img/motor-bell.webp" width="800" height="609" alt="One-piece printed rotor bell" loading="lazy"></figure>
+</div>
+<div class="g-bar"><div class="g-cap" aria-live="polite"><h4></h4><p></p></div><div class="g-ctl"><button type="button" class="g-prev" aria-label="Previous image">&#8249;</button><span class="g-count"></span><button type="button" class="g-next" aria-label="Next image">&#8250;</button></div></div>
+</div></div>
       </div>
       <div class="sub">
         <div class="text">
@@ -216,7 +242,13 @@
           </ul>
           <p class="tools"><b>Tools</b>Python, GPU compute, Fusion 360 Generative Design</p>
         </div>
-        <figure class="panel studio"><img src="img/frame-top.webp" width="900" height="900" alt="Top view of the generative frame showing four arms and a central battery bay" style="padding:24px"><figcaption>Top view of the frame, study 3</figcaption></figure>
+        <div class="gallery" data-gallery style="--ratio:5/4">
+<div class="g-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Generative frame views">
+<figure class="g-slide studio" data-title="Generative frame, isometric" data-text="Rendered from the print file: four arms grown around the motor, battery and flight-controller placement."><img src="img/frame-iso.webp" width="1400" height="782" alt="Isometric render of the generative quadcopter frame" loading="lazy"></figure>
+<figure class="g-slide studio" data-title="Top view, study 3" data-text="The central battery bay and four arms from above."><img src="img/frame-top.webp" width="900" height="900" alt="Top view of the frame showing four arms and a central battery bay" loading="lazy"></figure>
+</div>
+<div class="g-bar"><div class="g-cap" aria-live="polite"><h4></h4><p></p></div><div class="g-ctl"><button type="button" class="g-prev" aria-label="Previous image">&#8249;</button><span class="g-count"></span><button type="button" class="g-next" aria-label="Next image">&#8250;</button></div></div>
+</div>
       </div>
     </section>
 
@@ -340,7 +372,16 @@
           </div>
           <p class="tools"><b>Tools</b>YOLOv11, Roboflow, OpenCV, Python</p>
         </div>
-        <figure class="panel"><img src="img/yolo-pred.webp" width="1100" height="1100" alt="Validation images from a drone's view with blue boxes around detected pedestrians and their confidence scores"><figcaption>Validation predictions from the pedestrian model</figcaption></figure>
+        <div class="gallery" data-gallery style="--ratio:1/1">
+<div class="g-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Pedestrian model results">
+<figure class="g-slide plain" data-title="Pedestrian model: predictions" data-text="Drone-view validation images. Blue boxes are detected pedestrians with confidence scores."><img src="img/yolo-pred.webp" width="1100" height="1100" alt="Drone-view validation images with blue boxes around detected pedestrians" loading="lazy"></figure>
+<figure class="g-slide plain" data-title="Pedestrian model: more predictions" data-text="A second validation batch over roads and streets."><img src="img/yolo-pred2.webp" width="1100" height="1100" alt="More drone-view validation images over roads and streets" loading="lazy"></figure>
+<figure class="g-slide plain" data-title="Precision-recall curve" data-text="Precision against recall for the pedestrian class. mAP@50 is 0.404 on the validation set."><img src="img/yolo-pr.webp" width="1000" height="667" alt="Precision-recall curve for the pedestrian class" loading="lazy"></figure>
+<figure class="g-slide plain" data-title="Confusion matrix" data-text="Normalised pedestrian versus background results on the validation set."><img src="img/yolo-confusion.webp" width="1000" height="750" alt="Normalised confusion matrix for pedestrian versus background" loading="lazy"></figure>
+<figure class="g-slide plain" data-title="Training curves" data-text="Losses and validation metrics over the 50 training epochs."><img src="img/yolo-results.webp" width="1400" height="700" alt="Training and validation loss and metric curves over 50 epochs" loading="lazy"></figure>
+</div>
+<div class="g-bar"><div class="g-cap" aria-live="polite"><h4></h4><p></p></div><div class="g-ctl"><button type="button" class="g-prev" aria-label="Previous image">&#8249;</button><span class="g-count"></span><button type="button" class="g-next" aria-label="Next image">&#8250;</button></div></div>
+</div>
       </div>
       <dl class="facts">
         <div><dt>0.41</dt><dd>mAP@50, pedestrians from the air (VisDrone)</dd></div>
@@ -542,6 +583,20 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
   try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent='Copied'; }catch(e){ b.textContent='Select to copy'; }
   setTimeout(()=>{ b.textContent='Copy'; },1800);
 }));
+
+document.querySelectorAll('[data-gallery]').forEach(g=>{
+  const tr=g.querySelector('.g-track'), sl=[...tr.children], h=g.querySelector('.g-cap h4'), p=g.querySelector('.g-cap p'),
+        c=g.querySelector('.g-count'), pv=g.querySelector('.g-prev'), nx=g.querySelector('.g-next');
+  let cur=-1;
+  const show=i=>{ if(i===cur) return; cur=i; h.textContent=sl[i].dataset.title; p.textContent=sl[i].dataset.text;
+    c.textContent=(i+1)+' / '+sl.length; pv.disabled=i===0; nx.disabled=i===sl.length-1; };
+  const idx=()=>Math.max(0,Math.min(sl.length-1,Math.round(tr.scrollLeft/tr.clientWidth)));
+  const go=i=>tr.scrollTo({left:i*tr.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  let raf; tr.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>show(idx()));},{passive:true});
+  pv.addEventListener('click',()=>go(idx()-1)); nx.addEventListener('click',()=>go(idx()+1));
+  tr.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);} });
+  show(0);
+});
 </script>
 </body>
 </html>
