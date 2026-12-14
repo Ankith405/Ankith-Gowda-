@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankith Gowda portfolio</title>
+<meta name="claude:search" content="Engineering portfolio of a mechatronics student with case studies on a custom BLDC motor and propeller with XFLR5 airfoil polars, a generative drone frame, ANSYS Fluent duct cooling CFD, an ESP32 flight controller and RC link, YOLOv11 detection, and ROS 2 LiDAR navigation. Dark hero with a rendered drone frame, then clean light case-study sections with renders, simulation images, an interactive airfoil chart and a system diagram. Similar to a hardware engineer's personal portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+  /* Plan: hardware studio. Dark graphite hero carries the one bold moment (rendered generative frame, expanded Archivo).
+     Everything after is quiet case studies on cool light paper: text column + media column, real figures in a facts row.
+     Cobalt for interaction, copper (from the motor stator) as the second data colour. */
+  :root{
+    --paper:#eff1f3; --card:#ffffff; --ink:#0f1318; --muted:#59636e; --line:#d8dde2;
+    --cobalt:#2a55e5; --copper:#c0662f; --hero:#14181d; --hero-ink:#eef1f4; --hero-muted:#98a2ad;
+    --font:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1115;--card:#161b21;--ink:#e9edf1;--muted:#9aa4af;--line:#27303a;--cobalt:#7d9bff;--copper:#e08a52;color-scheme:dark;}}
+  :root[data-theme="dark"]{--paper:#0e1115;--card:#161b21;--ink:#e9edf1;--muted:#9aa4af;--line:#27303a;--cobalt:#7d9bff;--copper:#e08a52;color-scheme:dark;}
+  *{box-sizing:border-box;} html,body{margin:0;} html{scroll-behavior:smooth;}
+  body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:700;}
+  img{max-width:100%;display:block;}
+  a{color:var(--cobalt);text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:4px;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;} @media (max-width:560px){.wrap{padding:0 18px;}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<style>
+  .hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden;}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 80% at 72% 55%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 80% at 72% 55%,#000 30%,transparent 75%);}
+  .topbar{position:relative;display:flex;justify-content:space-between;align-items:center;height:72px;}
+  .topbar .name{font-weight:700;font-stretch:112%;color:var(--hero-ink);text-decoration:none;font-size:16px;}
+  .topbar nav{display:flex;gap:28px;}
+  .topbar nav a{color:var(--hero-muted);text-decoration:none;font-size:15px;}
+  .topbar nav a:hover{color:var(--hero-ink);}
+  @media (max-width:640px){.topbar nav{display:none;}}
+  .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;padding:40px 0 56px;}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;padding-top:24px;}}
+  .hero h1{font-size:clamp(48px,7.4vw,96px);font-stretch:125%;font-weight:800;line-height:.92;letter-spacing:-0.035em;}
+  .hero .lede{font-size:clamp(18px,1.8vw,21px);line-height:1.55;color:var(--hero-muted);margin:26px 0 0;max-width:30em;}
+  .hero .lede strong{color:var(--hero-ink);font-weight:500;}
+  .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;}
+  .btn{display:inline-flex;align-items:center;font:600 15px var(--font);padding:12px 20px;border-radius:8px;text-decoration:none;}
+  .btn.primary{background:var(--hero-ink);color:var(--hero);}
+  .btn.ghost{color:var(--hero-ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);}
+  .btn.ghost:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);}
+  .hero-figure{position:relative;margin:0;}
+  .hero-figure::before{content:"";position:absolute;left:12%;right:8%;top:18%;bottom:6%;background:radial-gradient(closest-side,rgba(42,85,229,.35),transparent);filter:blur(30px);}
+  .hero-figure img{position:relative;width:118%;max-width:none;margin-left:-4%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:rise .9s cubic-bezier(.2,.7,.2,1) both;}
+  @media (max-width:900px){.hero-figure img{width:100%;margin:0;}}
+  @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98);}to{opacity:1;transform:none;}}
+  .hero-figure figcaption{position:relative;font-size:13px;color:var(--hero-muted);text-align:right;margin-top:-8px;}
+  .index{position:relative;border-top:1px solid rgba(255,255,255,.12);}
+  .index ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));}
+  @media (max-width:980px){.index ol{grid-template-columns:repeat(4,minmax(0,1fr));}}
+  @media (max-width:560px){.index ol{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .index a{display:block;padding:18px 16px 20px 0;color:var(--hero-muted);text-decoration:none;font-size:14px;line-height:1.35;border-top:2px solid transparent;margin-top:-1px;}
+  .index a span{display:block;color:var(--hero-ink);font-weight:600;font-size:15px;margin-bottom:2px;}
+  .index a:hover{border-top-color:var(--cobalt);color:var(--hero-ink);}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="name" href="#top">Ankith Gowda</a>
+      <nav aria-label="Sections"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Ankith<br>Gowda</h1>
+        <p class="lede"><strong>Mechatronics engineering student</strong> at Symbiosis Skills and Professional University, Pune. I design, simulate and build drones and ground robots, from the motor and propeller up to flight control, perception and navigation.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">View the work</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="img/frame-iso.webp" width="1400" height="782" alt="Rendered generative quadcopter frame with organic, branching arms">
+        <figcaption>Generative quadcopter frame, rendered from the print file</figcaption>
+      </figure>
+    </div>
+    <nav class="index" aria-label="Projects">
+      <ol>
+        <li><a href="#propulsion"><span>Propulsion</span>Motor, propeller, airfoils</a></li>
+        <li><a href="#airframe"><span>Airframe</span>Topology optimization</a></li>
+        <li><a href="#cfd"><span>CFD</span>Duct cooling study</a></li>
+        <li><a href="#flight"><span>Flight control</span>ESP32 FC and RC link</a></li>
+        <li><a href="#vision"><span>Vision</span>YOLOv11 detectors</a></li>
+        <li><a href="#navigation"><span>Navigation</span>LiDAR and GPS rover</a></li>
+        <li><a href="#linefollower"><span>Line follower</span>Three prototypes</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .work{padding:24px 0 40px;}
+  .case{padding:88px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px;}
+  .case:last-child{border-bottom:0;}
+  .case-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:36px;}
+  .case-head .area{font-size:15px;color:var(--copper);font-weight:600;margin-bottom:10px;}
+  .case-head h2{font-size:clamp(28px,3.6vw,44px);font-stretch:115%;line-height:1.05;letter-spacing:-0.02em;max-width:18em;}
+  .case-head .when{font-size:15px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  @media (max-width:640px){.case-head{grid-template-columns:1fr;gap:8px;}}
+  .case-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start;}
+  .case-body.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr);}
+  .case-body.flip .text{order:2;}
+  @media (max-width:900px){.case-body,.case-body.flip{grid-template-columns:1fr;gap:32px;}.case-body.flip .text{order:0;}}
+  .text p{margin:0 0 16px;max-width:36em;}
+  .text ul{margin:0;padding-left:20px;max-width:36em;}
+  .text li{margin-bottom:10px;}
+  .text li::marker{color:var(--muted);}
+  .tools{margin-top:22px;font-size:15px;color:var(--muted);}
+  .tools b{color:var(--ink);font-weight:600;margin-right:6px;}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:36px;}
+  @media (max-width:640px){.facts{grid-template-columns:1fr;}}
+  .facts div{background:var(--card);padding:18px 20px;}
+  .facts dt{font-size:24px;font-weight:700;font-stretch:110%;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;}
+  .facts dd{margin:2px 0 0;font-size:14px;color:var(--muted);line-height:1.4;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0;}
+  .panel img{width:100%;height:auto;}
+  .panel.studio{background:radial-gradient(120% 90% at 50% 35%,#f8f9fb,#dfe3e8);}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .panel.studio{background:radial-gradient(120% 90% at 50% 35%,#2a313a,#161b21);}}
+  :root[data-theme="dark"] .panel.studio{background:radial-gradient(120% 90% at 50% 35%,#2a313a,#161b21);}
+  .panel figcaption,.cap{font-size:14px;color:var(--muted);padding:12px 16px;border-top:1px solid var(--line);background:var(--card);}
+  .media-stack{display:grid;gap:16px;}
+  .media-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;}
+  @media (max-width:560px){.media-two{grid-template-columns:1fr;}}
+</style>
+<main class="work" id="work">
+  <div class="wrap">
+
+<style>
+  .motor-media{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start;}
+  @media (max-width:560px){.motor-media{grid-template-columns:1fr;}}
+  .motor-media .panel.tall img{padding:28px 20px;}
+  .motor-media .panel img{padding:18px;}
+  .sub{margin-top:56px;padding-top:40px;border-top:1px dashed var(--line);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;}
+  @media (max-width:900px){.sub{grid-template-columns:1fr;gap:28px;}}
+  .sub h3{font-size:24px;font-stretch:112%;margin-bottom:12px;}
+  .sub h3 small{display:block;font-size:15px;font-weight:600;color:var(--copper);font-stretch:100%;margin-bottom:6px;}
+  .chart-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 14px;}
+  .chart-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+  .chart-top h4{font-size:16px;}
+  .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--paper);border-radius:8px;padding:3px;}
+  .seg button{font:500 13px var(--font);color:var(--muted);background:transparent;border:0;border-radius:6px;padding:6px 9px;cursor:pointer;font-variant-numeric:tabular-nums;}
+  .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12);}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:4px 0 6px;}
+  .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px;}
+  .readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px;font-size:14px;color:var(--muted);}
+  .readout b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;}
+  svg text{font-family:var(--font);}
+</style>
+    <section class="case" id="propulsion">
+      <div class="case-head">
+        <div><div class="area">Propulsion</div><h2>High-endurance UAV propulsion: propeller and custom BLDC motor</h2></div>
+        <div class="when">2026 to now</div>
+      </div>
+      <div class="case-body">
+        <div class="text">
+          <p>A matched propeller and outrunner motor for a payload-efficient, high-endurance UAV. I lead the propeller's aerodynamic design and work with the team on the motor, which has gone through several printed fit-check builds.</p>
+          <ul>
+            <li>Designing a 16 to 18 inch two-blade propeller, iterating blade geometry in Fusion 360 and SolidWorks against efficiency targets.</li>
+            <li>Co-designing a custom BLDC motor with a 300 to 900 KV range under evaluation. The first 3D-printed rotor prototype is built, and electrical and bench testing are scheduled next.</li>
+          </ul>
+          <p class="tools"><b>Tools</b>Fusion 360, SolidWorks, FEMM, XFLR5</p>
+        </div>
+        <div class="motor-media">
+          <figure class="panel studio tall"><img src="img/motor-exploded.webp" width="726" height="1210" alt="Exploded view of the printed motor parts: rotor cap, magnet ring, stator, base hub and shaft"><figcaption>v1.4 printed parts, exploded</figcaption></figure>
+          <div class="media-stack">
+            <figure class="panel studio"><img src="img/motor-assembled.webp" width="900" height="676" alt="Stator with its teeth seated inside the magnet ring around the shaft"><figcaption>Stator inside the magnet ring</figcaption></figure>
+            <figure class="panel studio"><img src="img/motor-bell.webp" width="800" height="609" alt="One-piece printed rotor bell"><figcaption>v1.5 one-piece rotor bell</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="sub">
+        <div class="text">
+          <h3><small>Airfoil analysis in XFLR5</small>Choosing the blade section</h3>
+          <p>Before shaping the blade, I ran Type 1 polars in XFLR5 to compare NACA 4412 and NACA 4415 across the Reynolds numbers the propeller sees, from 50,000 to 250,000 (Ncrit 9). I also studied NACA 0009 and other candidate sections.</p>
+          <p>The chart plots lift-to-drag ratio against angle of attack from those exports. Pick a Reynolds number to see how the best L/D and the angle where it peaks shift.</p>
+        </div>
+        <div class="chart-card">
+          <div class="chart-top">
+            <h4>Lift-to-drag vs angle of attack</h4>
+            <div class="seg" id="reSeg" role="group" aria-label="Reynolds number"></div>
+          </div>
+          <div class="legend"><span><i style="background:var(--cobalt)"></i>NACA 4412</span><span><i style="background:var(--copper)"></i>NACA 4415</span></div>
+          <svg id="polar" viewBox="0 0 640 300" width="100%" role="img" aria-label="Lift to drag ratio against angle of attack for NACA 4412 and 4415"></svg>
+          <div class="readout" id="readout"></div>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>16 to 18 in</dt><dd>Two-blade propeller diameter range</dd></div>
+        <div><dt>300 to 900 KV</dt><dd>Motor speed constant range under evaluation</dd></div>
+        <div><dt>Re 50k to 250k</dt><dd>Reynolds range covered in the XFLR5 polars</dd></div>
+      </dl>
+    </section>
+
+    <section class="case" id="airframe">
+      <div class="case-head">
+        <div><div class="area">Structures</div><h2>Generative UAV airframe and in-house topology optimization software</h2></div>
+        <div class="when">2026</div>
+      </div>
+      <div class="case-body flip">
+        <div class="text">
+          <p>Instead of relying on ANSYS or Altair licences, the team is writing its own GPU-accelerated topology optimizer that runs locally and is tuned for drone load cases.</p>
+          <ul>
+            <li>Co-developing the optimizer to generate drone-specific structural parts on a local GPU.</li>
+            <li>Combined it with Fusion 360 generative design to grow a quadcopter frame from motor, battery and flight-controller placement constraints, then printed and tested the prototype.</li>
+          </ul>
+          <p class="tools"><b>Tools</b>Python, GPU compute, Fusion 360 Generative Design</p>
+        </div>
+        <figure class="panel studio"><img src="img/frame-top.webp" width="900" height="900" alt="Top view of the generative frame showing four arms and a central battery bay" style="padding:24px"><figcaption>Top view of the frame, study 3</figcaption></figure>
+      </div>
+    </section>
+
+<style>
+  .bars{display:grid;gap:14px;margin-top:6px;}
+  .bar{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px;}
+  @media (max-width:520px){.bar{grid-template-columns:110px minmax(0,1fr) 56px;}}
+  .bar .lbl{color:var(--muted);line-height:1.3;}
+  .bar .lbl b{display:block;color:var(--ink);}
+  .bar .track{height:14px;background:var(--paper);border-radius:7px;overflow:hidden;}
+  .bar .fill{height:100%;border-radius:7px;background:var(--muted);opacity:.55;}
+  .bar.best .fill{background:var(--cobalt);opacity:1;}
+  .bar .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;}
+</style>
+    <section class="case" id="cfd">
+      <div class="case-head">
+        <div><div class="area">Simulation</div><h2>CFD of an adaptive fan-duct cooling system for electrical machines</h2></div>
+        <div class="when">2026</div>
+      </div>
+      <div class="case-body">
+        <div class="text">
+          <p>A college project with two teammates: a fan-driven duct that cools a heatsink, with printed nozzle walls and a servo-driven damper flap. I ran the simulations in ANSYS Fluent and updated the geometry in Fusion 360 between passes.</p>
+          <ul>
+            <li>Compared three configurations with steady RANS, SST k-ω and conjugate heat transfer, at a 5.2 m/s inlet and 31 °C air.</li>
+            <li>Nozzle walls plus a 20° damper removed about twice the heat of the plain duct at the same fan flow.</li>
+          </ul>
+          <div class="chart-card" style="margin-top:26px">
+            <div class="chart-top"><h4>Heat removed from the heatsink</h4></div>
+            <div class="bars">
+              <div class="bar"><span class="lbl"><b>C1</b>Plain duct</span><span class="track"><span class="fill" style="display:block;width:47.6%"></span></span><span class="val">5.91 W</span></div>
+              <div class="bar"><span class="lbl"><b>C2</b>Nozzle walls, flat damper</span><span class="track"><span class="fill" style="display:block;width:61.3%"></span></span><span class="val">7.61 W</span></div>
+              <div class="bar best"><span class="lbl"><b>C3</b>Nozzle walls, damper 20°</span><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="val">12.41 W</span></div>
+            </div>
+          </div>
+          <p class="tools"><b>Tools</b>ANSYS Fluent, ANSYS Discovery, Fusion 360</p>
+        </div>
+        <div class="media-stack">
+          <figure class="panel"><img src="img/cfd-velocity.webp" width="1400" height="799" alt="Side-view velocity contour of the duct in case C3, showing flow accelerating past the tilted damper"><figcaption>C3 velocity magnitude, side mid-plane</figcaption></figure>
+          <figure class="panel"><img src="img/cfd-velocity-top.webp" width="1400" height="799" alt="Top-view velocity contour of the duct in case C3 at 60 mm height"><figcaption>C3 velocity magnitude, top plane at 60 mm</figcaption></figure>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>2.1×</dt><dd>Heat removed by C3 compared with the plain duct</dd></div>
+        <div><dt>3 cases</dt><dd>Plain duct, flat damper, 20° damper</dd></div>
+        <div><dt>SST k-ω</dt><dd>Turbulence model, with conjugate heat transfer</dd></div>
+      </dl>
+    </section>
+
+<style>
+  .diagram .box{fill:var(--card);stroke:var(--line);stroke-width:1.5;}
+  .diagram .core{fill:var(--card);stroke:var(--cobalt);stroke-width:2;}
+  .diagram .t1{font-size:15px;font-weight:700;fill:var(--ink);}
+  .diagram .t2{font-size:12.5px;fill:var(--muted);}
+  .diagram .wire{stroke:var(--muted);stroke-width:1.5;fill:none;}
+  .diagram .radio{stroke:var(--copper);stroke-width:1.8;fill:none;stroke-dasharray:5 5;}
+  .diagram .tag{font-size:12px;fill:var(--copper);font-weight:600;}
+  .diagram-wrap{overflow-x:auto;}
+  .diagram-wrap svg{min-width:560px;}
+</style>
+    <section class="case" id="flight">
+      <div class="case-head">
+        <div><div class="area">Embedded and controls</div><h2>Custom 500 Hz ESP32 flight controller and RC link</h2></div>
+        <div class="when">2026 to now</div>
+      </div>
+      <div class="case-body flip">
+        <div class="text">
+          <p>A flight controller written from scratch, tested on an F450 quadcopter frame, plus the radio link and ground station around it.</p>
+          <ul>
+            <li>Co-built a 500 Hz PID flight controller that fuses an MPU9250 IMU, BMP280 barometer, VL53L0X time-of-flight sensor and NEO-M8N/M10 GPS.</li>
+            <li>Compared cascaded PID against qLPV-MPC in MATLAB/Simulink to evaluate attitude-control approaches.</li>
+            <li>Building a two-way RC transmitter and receiver (STM32F411, ESP32-S3, nRF24L01+, SH1106 OLED), a C++/SDL2 desktop app to configure it, and a ground station with ESP-NOW telemetry on a XIAO ESP32-S3.</li>
+          </ul>
+          <p class="tools"><b>Tools</b>ESP32, STM32, Embedded C, C++, MATLAB/Simulink</p>
+        </div>
+        <figure class="panel" style="padding:20px 16px 8px">
+          <div class="diagram-wrap">
+          <svg class="diagram" viewBox="0 0 640 400" width="100%" role="img" aria-label="System diagram: sensors feed the ESP32 flight controller, which drives four ESCs; the RC transmitter links over nRF24L01+ and the ground station over ESP-NOW">
+            <rect class="box" x="16" y="24" width="150" height="54" rx="10"/><text class="t1" x="30" y="47">MPU9250</text><text class="t2" x="30" y="66">IMU</text>
+            <rect class="box" x="16" y="92" width="150" height="54" rx="10"/><text class="t1" x="30" y="115">BMP280</text><text class="t2" x="30" y="134">Barometer</text>
+            <rect class="box" x="16" y="160" width="150" height="54" rx="10"/><text class="t1" x="30" y="183">VL53L0X</text><text class="t2" x="30" y="202">Time of flight</text>
+            <rect class="box" x="16" y="228" width="150" height="54" rx="10"/><text class="t1" x="30" y="251">NEO-M8N/M10</text><text class="t2" x="30" y="270">GPS</text>
+            <path class="wire" d="M166 51 H205 V153 H240 M166 119 H205 M166 187 H205 M166 255 H205 V153"/>
+            <rect class="core" x="240" y="110" width="170" height="86" rx="12"/><text class="t1" x="256" y="140">ESP32 FC</text><text class="t2" x="256" y="160">500 Hz PID loop</text><text class="t2" x="256" y="178">Sensor fusion</text>
+            <path class="wire" d="M410 153 H452"/>
+            <rect class="box" x="452" y="122" width="170" height="62" rx="10"/><text class="t1" x="468" y="148">4 × ESC + motor</text><text class="t2" x="468" y="167">F450 test frame</text>
+            <rect class="box" x="240" y="310" width="170" height="74" rx="10"/><text class="t1" x="256" y="336">RC transmitter</text><text class="t2" x="256" y="355">STM32F411, ESP32-S3</text><text class="t2" x="256" y="372">SH1106 OLED</text>
+            <path class="radio" d="M325 310 V196"/><text class="tag" x="333" y="262">nRF24L01+</text>
+            <rect class="box" x="452" y="310" width="170" height="74" rx="10"/><text class="t1" x="468" y="336">Ground station</text><text class="t2" x="468" y="355">XIAO ESP32-S3</text><text class="t2" x="468" y="372">C++/SDL2 config app</text>
+            <path class="radio" d="M537 310 V250 H380 V196"/><text class="tag" x="452" y="242">ESP-NOW telemetry</text>
+          </svg>
+          </div>
+          <figcaption style="margin:8px -16px -8px">How the flight controller, RC link and ground station connect</figcaption>
+        </figure>
+      </div>
+      <dl class="facts">
+        <div><dt>500 Hz</dt><dd>Control loop rate</dd></div>
+        <div><dt>4 sensors</dt><dd>IMU, barometer, time of flight and GPS fused</dd></div>
+        <div><dt>2 radio links</dt><dd>nRF24L01+ control and ESP-NOW telemetry</dd></div>
+      </dl>
+    </section>
+
+<style>
+  .spark{margin-top:26px;}
+  .spark svg{display:block;width:100%;height:auto;}
+</style>
+    <section class="case" id="vision">
+      <div class="case-head">
+        <div><div class="area">Computer vision</div><h2>Object detection models with YOLOv11</h2></div>
+        <div class="when">2026</div>
+      </div>
+      <div class="case-body">
+        <div class="text">
+          <p>Three detectors trained on my own machine, two for aerial work and one where I built the dataset myself.</p>
+          <ul>
+            <li>Fine-tuned YOLOv11n on a VisDrone-derived Roboflow dataset to detect pedestrians from a drone's view (50 epochs, 0.41 mAP@50), and trained a single-class helipad and landing-marker detector (0.68 mAP@50).</li>
+            <li>Built a 5-class household object detector from scratch. I photographed and annotated every image, then trained and evaluated the model (0.69 mAP@50).</li>
+          </ul>
+          <div class="chart-card spark">
+            <div class="chart-top"><h4>Pedestrian model: mAP@50 by epoch</h4></div>
+            <svg id="spark" viewBox="0 0 520 150" role="img" aria-label="Validation mAP at 50 rising from 0.18 at epoch 1 to 0.41 at epoch 50"></svg>
+          </div>
+          <p class="tools"><b>Tools</b>YOLOv11, Roboflow, OpenCV, Python</p>
+        </div>
+        <figure class="panel"><img src="img/yolo-pred.webp" width="1100" height="1100" alt="Validation images from a drone's view with blue boxes around detected pedestrians and their confidence scores"><figcaption>Validation predictions from the pedestrian model</figcaption></figure>
+      </div>
+      <dl class="facts">
+        <div><dt>0.41</dt><dd>mAP@50, pedestrians from the air (VisDrone)</dd></div>
+        <div><dt>0.68</dt><dd>mAP@50, helipad and landing marker</dd></div>
+        <div><dt>0.69</dt><dd>mAP@50, 5-class dataset I built myself</dd></div>
+      </dl>
+    </section>
+
+    <section class="case" id="navigation">
+      <div class="case-head">
+        <div><div class="area">Robotics</div><h2>LiDAR navigation robot and GPS ground rover</h2></div>
+        <div class="when">2026 to now</div>
+      </div>
+      <div class="case-body flip">
+        <div class="text">
+          <p>Two ground platforms that are being merged into one outdoor autonomous robot.</p>
+          <ul>
+            <li>Built an autonomous navigation platform with a friend: an RPLiDAR C1 on an Intel UP Squared board running ROS 2, with SLAM Toolbox for mapping and Nav2 for path planning. We validated it in Gazebo before moving to hardware.</li>
+            <li>Separately built a Pixhawk 2.4.8 ground rover on ArduPilot (Holybro M10 GPS, N20 motors, Cytron MDD10A driver, ESP8266 telemetry). I'm now leading the power design to move the LiDAR and ROS 2 stack onto it.</li>
+          </ul>
+          <p class="tools"><b>Tools</b>ROS 2, SLAM Toolbox, Nav2, Gazebo, ArduPilot</p>
+        </div>
+        <div class="media-two">
+          <figure class="panel"><img src="img/slam-map.webp" width="547" height="749" alt="Occupancy grid map of a room built with SLAM Toolbox in RViz"><figcaption>Room map from SLAM Toolbox</figcaption></figure>
+          <figure class="panel" style="align-self:start"><img src="img/gazebo-lidar.webp" width="1100" height="701" alt="Gazebo simulation with LiDAR rays sweeping a test arena with pillars"><figcaption>LiDAR test arena in Gazebo</figcaption></figure>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>RPLiDAR C1</dt><dd>On an Intel UP Squared running ROS 2</dd></div>
+        <div><dt>SLAM + Nav2</dt><dd>Mapping and path planning stack</dd></div>
+        <div><dt>Pixhawk 2.4.8</dt><dd>ArduPilot Rover with M10 GPS</dd></div>
+      </dl>
+    </section>
+
+    <section class="case" id="linefollower">
+      <div class="case-head">
+        <div><div class="area">Robotics</div><h2>Line-follower robot</h2></div>
+        <div class="when">2026</div>
+      </div>
+      <div class="case-body">
+        <div class="text">
+          <p>My first full robot, built through three versions as the sensor array grew.</p>
+          <ul>
+            <li>Built three prototypes with 2, then 5, then 8 sensors, tuning PID control to cut oscillation and take curves faster.</li>
+            <li>Hardware: Arduino Uno, IR/QTR sensor arrays, L298N motor drivers and N20 motors.</li>
+          </ul>
+          <p class="tools"><b>Tools</b>Arduino, Embedded C</p>
+        </div>
+        <figure class="panel" style="max-width:520px"><img src="img/line-follower.webp" width="450" height="373" alt="Two finished line-follower robots on a tiled floor with sensor arrays at the front"><figcaption>Final versions of the robot</figcaption></figure>
+      </div>
+    </section>
+  </div>
+</main>
+
+<style>
+  .more{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:72px 0;}
+  .more h2,.skills h2{font-size:28px;font-stretch:115%;letter-spacing:-0.01em;margin-bottom:24px;}
+  .more dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0;}
+  @media (max-width:900px){.more dl{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media (max-width:520px){.more dl{grid-template-columns:1fr;}}
+  .more dt{font-weight:700;margin-bottom:6px;}
+  .more dd{margin:0;color:var(--muted);font-size:15px;line-height:1.5;}
+</style>
+<section class="more">
+  <div class="wrap">
+    <h2>Smaller projects</h2>
+    <dl>
+      <div><dt>SpO₂ measurement PCB</dt><dd>Board designed in KiCad, from component selection through layout.</dd></div>
+      <div><dt>SmartFlowMeter</dt><dd>ESP32-based water flow monitor, built as a semester project.</dd></div>
+      <div><dt>Bearing lubrication trigger</dt><dd>ESP32-WROOM-32 and 775 DC motor rig that triggers bearing lubrication.</dd></div>
+      <div><dt>Vertical hydroponic structure</dt><dd>A low-cost vertical growing structure.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .skills{padding:80px 0;}
+  .skills .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;}
+  @media (max-width:900px){.skills .cols{grid-template-columns:1fr;gap:48px;}}
+  .skill-rows{display:grid;gap:0;}
+  .skill-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);}
+  @media (max-width:560px){.skill-row{grid-template-columns:1fr;gap:4px;}}
+  .skill-row h3{font-size:16px;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chips span{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 9px;}
+  .certs{list-style:none;margin:0;padding:0;}
+  .certs li{padding:14px 0;border-top:1px solid var(--line);}
+  .certs li span{display:block;font-size:14px;color:var(--muted);}
+</style>
+<section class="skills" id="skills">
+  <div class="wrap cols">
+    <div>
+      <h2>Skills</h2>
+      <div class="skill-rows">
+        <div class="skill-row"><h3>Simulation and CAD</h3><div class="chips"><span>ANSYS Fluent</span><span>XFLR5</span><span>Fusion 360</span><span>Generative Design</span><span>SolidWorks</span><span>FEMM</span><span>KiCad</span><span>NI Multisim</span></div></div>
+        <div class="skill-row"><h3>Programming</h3><div class="chips"><span>Python</span><span>MATLAB/Simulink</span><span>Embedded C</span><span>C++</span><span>Arduino</span></div></div>
+        <div class="skill-row"><h3>Controls and hardware</h3><div class="chips"><span>PID control</span><span>Sensor fusion</span><span>Motor drivers</span><span>PCB design</span><span>BLDC motors</span></div></div>
+        <div class="skill-row"><h3>Robotics and vision</h3><div class="chips"><span>ROS 2</span><span>SLAM Toolbox</span><span>Nav2</span><span>STM32</span><span>nRF radio</span><span>Intel UP Squared</span><span>YOLOv11</span><span>OpenCV</span></div></div>
+      </div>
+    </div>
+    <div>
+      <h2>Certifications</h2>
+      <ul class="certs">
+        <li>MATLAB Onramp, Simulink Onramp<span>MathWorks</span></li>
+        <li>Machine Learning Onramp, Classification Methods with Machine Learning<span>MathWorks</span></li>
+        <li>Flow over an Airfoil<span>ANSYS</span></li>
+        <li>Geometry Prep for Fluids Simulation in ANSYS Discovery<span>ANSYS</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact{background:var(--hero);color:var(--hero-ink);padding:88px 0 40px;}
+  .contact .cols{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:end;}
+  @media (max-width:860px){.contact .cols{grid-template-columns:1fr;}}
+  .contact h2{font-size:clamp(36px,5vw,60px);font-stretch:125%;line-height:1;letter-spacing:-0.03em;}
+  .contact p{color:var(--hero-muted);font-size:18px;max-width:28em;margin:18px 0 0;}
+  .contact dl{margin:0;display:grid;gap:0;}
+  .contact .row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);}
+  .contact dt{color:var(--hero-muted);font-size:14px;}
+  .contact dd{margin:0;overflow-wrap:anywhere;}
+  .contact a{color:var(--hero-ink);}
+  .copy{font:500 13px var(--font);color:var(--hero-ink);background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 10px;cursor:pointer;}
+  .copy:hover{border-color:rgba(255,255,255,.6);}
+  .foot{margin-top:72px;font-size:13px;color:var(--hero-muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+</style>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Let's talk</h2>
+        <p>I'm looking for a summer internship in robotics, UAVs or mechatronics, and I'm happy to walk through any of this work in detail. The best way to reach me is on LinkedIn.</p>
+      </div>
+      <dl>
+        <div class="row"><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/ankith-g" target="_blank" rel="noopener">linkedin.com/in/ankith-g</a></dd><span></span></div>
+      </dl>
+    </div>
+    <div class="foot"><span>Ankith Gowda</span><span>Renders made from the original CAD and print files</span></div>
+  </div>
+</footer>
+
+<script>
+const XF = {"4412":{"50":{"a":[-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.3995,-0.3802,-0.3455,-0.2839,-0.195,-0.075,0.0128,0.0804,0.1664,0.2152,0.2659,0.326,0.3649,0.4037,0.4708,0.4641,0.538,0.5424,0.5676,0.6348,0.6256,0.7178,0.6976,0.7478,0.8669,0.821,0.8434,0.9013,1.1137,1.0786,1.0391,1.0196,1.043,1.0621],"cd":[0.05137,0.04319,0.04014,0.03396,0.02884,0.02219,0.02322,0.02435,0.02555,0.0267,0.02813,0.02955,0.03159,0.03329,0.03514,0.0382,0.03983,0.04324,0.04619,0.04847,0.05246,0.0536,0.05818,0.06047,0.05698,0.06441,0.06772,0.06637,0.03443,0.03954,0.04786,0.05586,0.06127,0.06818]},"75":{"a":[-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.2626,-0.1826,-0.0897,-0.0179,0.1655,0.2175,0.2635,0.3193,0.3565,0.4072,0.4431,0.4917,0.5303,0.5716,0.622,0.6521,0.6965,0.7497,0.7728,0.8321,0.8627,0.921,0.9692,1.049,1.0887,1.1186,1.1092,1.0769,1.051,1.0381,1.0554,1.0872,1.1012],"cd":[0.03388,0.02856,0.02344,0.01934,0.01646,0.01673,0.0173,0.01767,0.01844,0.01921,0.02041,0.02111,0.0225,0.02372,0.02473,0.0268,0.02796,0.02903,0.0313,0.03097,0.03317,0.03226,0.03178,0.02329,0.02379,0.02422,0.02737,0.03299,0.03944,0.04568,0.04972,0.05428,0.06117]},"100":{"a":[-5.0,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5],"cl":[-0.3416,-0.1812,-0.1039,-0.0307,0.0241,0.1823,0.2268,0.2693,0.3141,0.3592,0.4063,0.451,0.4981,0.544,0.5882,0.6356,0.6819,0.7245,0.7734,0.8208,0.8635,0.9199,0.9716,1.015,1.0558,1.0959,1.1011,1.0853,1.0778,1.0699,1.0632,1.0807,1.1046],"cd":[0.05341,0.02636,0.02156,0.01875,0.01579,0.01339,0.01358,0.01392,0.01438,0.01482,0.01556,0.01621,0.01671,0.01769,0.01854,0.01921,0.0204,0.02135,0.02169,0.0228,0.02336,0.02281,0.01947,0.01882,0.0191,0.01993,0.02276,0.02777,0.03169,0.0363,0.04171,0.04674,0.05282]},"125":{"a":[-5.0,-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.2962,-0.2197,-0.1449,-0.0748,-0.0183,0.0281,0.0627,0.2173,0.2621,0.3079,0.355,0.4026,0.4507,0.4975,0.5456,0.594,0.6402,0.6877,0.7374,0.7833,0.8308,0.8823,0.9299,0.9741,1.0169,1.0484,1.0804,1.0839,1.0796,1.082,1.0806,1.0831,1.0973,1.1169,1.1195],"cd":[0.0461,0.02945,0.02313,0.01996,0.01705,0.01524,0.0127,0.01193,0.0122,0.0125,0.01294,0.01331,0.01409,0.01445,0.01488,0.01575,0.01644,0.01691,0.01743,0.01832,0.01861,0.01887,0.01647,0.01622,0.01654,0.01768,0.01928,0.0231,0.02712,0.03026,0.03427,0.03882,0.0434,0.04895,0.05607]},"150":{"a":[-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.1977,-0.1303,-0.0742,-0.0248,0.0247,0.0656,0.1106,0.2574,0.3043,0.3521,0.4007,0.449,0.4976,0.5462,0.5945,0.6434,0.6925,0.7397,0.7886,0.8391,0.8858,0.9297,0.9749,1.0156,1.0314,1.0404,1.0894,1.0943,1.0941,1.0958,1.1072,1.1263,1.1289],"cd":[0.02559,0.02155,0.0177,0.01564,0.01452,0.01232,0.01107,0.01116,0.01131,0.01159,0.01212,0.01242,0.01273,0.0135,0.01391,0.01428,0.015,0.01556,0.01577,0.01604,0.01471,0.01443,0.01473,0.0154,0.01812,0.02171,0.02566,0.02854,0.03232,0.03677,0.04135,0.04673,0.05385]},"175":{"a":[-5.0,-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.2525,-0.1878,-0.1308,-0.0784,-0.029,0.021,0.0675,0.1063,0.2544,0.3018,0.3506,0.3994,0.4483,0.4973,0.5464,0.5959,0.6452,0.6937,0.7428,0.7927,0.8401,0.8843,0.9309,0.9748,1.0104,1.0212,1.0399,1.0751,1.0942,1.1001,1.1009,1.1032,1.1128,1.1309,1.1365],"cd":[0.03829,0.02556,0.02003,0.01662,0.01473,0.01375,0.0122,0.01082,0.01024,0.01044,0.0108,0.01102,0.01132,0.01185,0.01216,0.0125,0.01321,0.01359,0.01383,0.01407,0.01371,0.01307,0.01336,0.01384,0.01499,0.01844,0.02121,0.02249,0.02472,0.02748,0.03111,0.03539,0.03984,0.04497,0.05218]},"200":{"a":[-5.0,-4.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.2394,-0.1812,-0.0326,0.018,0.0674,0.1095,0.1698,0.3007,0.3494,0.3984,0.4479,0.4972,0.5469,0.5966,0.6459,0.6953,0.7451,0.7941,0.8392,0.8841,0.9301,0.9723,1.0001,1.0088,1.0417,1.0765,1.094,1.097,1.098,1.1037,1.1162,1.1338,1.1429],"cd":[0.03746,0.02512,0.01408,0.01315,0.01208,0.0106,0.00962,0.00987,0.01001,0.01026,0.01072,0.0109,0.01118,0.01171,0.01213,0.01239,0.0126,0.01316,0.01226,0.01232,0.01267,0.01336,0.01531,0.01905,0.02067,0.02197,0.02425,0.02718,0.0309,0.03499,0.03908,0.04365,0.05095]},"225":{"a":[-5.0,-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.2342,-0.1832,-0.1347,-0.0848,-0.0345,0.0157,0.068,0.1114,0.152,0.2998,0.3983,0.4476,0.4972,0.5471,0.5971,0.6467,0.6966,0.7462,0.7946,0.8383,0.8854,0.9304,0.9674,0.99,1.0091,1.0441,1.0777,1.0893,1.089,1.0916,1.1025,1.1191,1.1371,1.1472],"cd":[0.03473,0.02385,0.01845,0.01512,0.0138,0.01276,0.01212,0.01043,0.00953,0.00928,0.00988,0.00999,0.01018,0.01056,0.01106,0.01124,0.01148,0.01214,0.01176,0.01136,0.01168,0.01215,0.01327,0.01584,0.01872,0.02019,0.02159,0.02413,0.02738,0.03121,0.03508,0.03885,0.04294,0.05029]},"250":{"a":[-5.0,-4.0,-3.5,-3.0,-2.0,-1.5,-1.0,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.2333,-0.1372,-0.087,-0.0356,0.0669,0.1122,0.1552,0.2991,0.3481,0.398,0.4475,0.4972,0.5475,0.5976,0.6475,0.6973,0.7471,0.7936,0.8377,0.8852,0.9282,0.9607,0.9816,1.0115,1.0801,1.0948,1.0954,1.0941,1.1027,1.1225,1.1412,1.1495],"cd":[0.03278,0.01797,0.01474,0.0137,0.01183,0.01037,0.00936,0.00883,0.00912,0.00929,0.00942,0.00967,0.01018,0.01035,0.01054,0.01086,0.0113,0.01088,0.01094,0.01124,0.01189,0.0135,0.01633,0.01828,0.02115,0.02349,0.02663,0.03081,0.03542,0.03881,0.0425,0.05046]}},"4415":{"50":{"a":[-5.0,-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.3954,-0.3955,-0.3981,-0.3905,-0.2593,-0.1554,-0.0675,0.0095,0.0919,0.1675,0.289,0.3282,0.4078,0.4272,0.4813,0.5262,0.5592,0.6263,0.6432,0.7116,0.7393,0.7755,0.8691,0.9383,0.9863,1.1126,1.1812,1.1444,1.1127,1.2033,1.2199,1.2073,1.178,1.1411],"cd":[0.08183,0.07618,0.07278,0.06741,0.04885,0.03909,0.03344,0.03061,0.02879,0.02592,0.02917,0.03076,0.03275,0.03481,0.03688,0.03928,0.04177,0.04432,0.047,0.04949,0.05208,0.05494,0.05533,0.05436,0.05379,0.04169,0.0315,0.03684,0.04448,0.05467,0.0628,0.07107,0.08001,0.09069]},"75":{"a":[-5.0,-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.3559,-0.2821,-0.2077,-0.1062,-0.0068,0.0526,0.1404,0.1931,0.2762,0.3231,0.3818,0.4394,0.4818,0.5434,0.5781,0.6267,0.6902,0.7131,0.7717,0.82,0.8591,0.934,0.9641,1.0327,1.1018,1.1555,1.1767,1.1459,1.1248,1.1742,1.2239,1.2365,1.2308,1.2149,1.1817],"cd":[0.07402,0.06369,0.05559,0.03948,0.03089,0.02683,0.02364,0.02235,0.01894,0.01996,0.02069,0.02167,0.02275,0.02346,0.02549,0.02661,0.02723,0.02989,0.03034,0.03175,0.03307,0.03199,0.0333,0.03074,0.02801,0.02513,0.0235,0.02988,0.03624,0.04315,0.05087,0.0598,0.06731,0.07273,0.08022]},"100":{"a":[-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.1662,-0.0823,0.0005,0.0802,0.133,0.1955,0.2441,0.3582,0.4107,0.4635,0.5112,0.564,0.6152,0.662,0.7138,0.7656,0.8104,0.8644,0.9133,0.9635,1.024,1.0736,1.1259,1.1619,1.1557,1.1342,1.1445,1.1788,1.2324,1.2471,1.2326,1.203,1.165],"cd":[0.05207,0.04351,0.02941,0.02364,0.02142,0.01873,0.0175,0.0155,0.01599,0.01673,0.01743,0.01799,0.01908,0.02004,0.02056,0.02157,0.02255,0.02257,0.02339,0.02333,0.01947,0.01822,0.01963,0.01915,0.02361,0.03012,0.034,0.03861,0.04563,0.05352,0.06124,0.06949,0.079]},"125":{"a":[-5.0,-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.1693,-0.0866,-0.0459,0.0279,0.0878,0.1409,0.1943,0.2467,0.3574,0.4089,0.4616,0.5136,0.5651,0.6176,0.6706,0.7207,0.7719,0.8259,0.8747,0.927,0.9803,1.0297,1.0769,1.1274,1.1532,1.1351,1.1425,1.149,1.1965,1.2377,1.2584,1.247,1.213,1.1723],"cd":[0.05282,0.04968,0.03821,0.02501,0.02151,0.01839,0.01659,0.01569,0.01311,0.01356,0.01392,0.01461,0.01519,0.01571,0.01634,0.01713,0.01758,0.01787,0.01864,0.01859,0.01644,0.01568,0.01578,0.01655,0.01821,0.02496,0.02867,0.03323,0.03925,0.04457,0.05005,0.05842,0.06719,0.07697]},"150":{"a":[-5.0,-4.5,-4.0,-3.5,-3.0,-2.0,-1.5,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.1269,-0.0879,-0.0373,0.0284,0.0823,0.1891,0.243,0.3531,0.4062,0.4589,0.5119,0.5655,0.6182,0.6705,0.7237,0.7769,0.828,0.8808,0.9327,0.9824,1.0319,1.0706,1.1282,1.1375,1.1303,1.1433,1.1602,1.2015,1.2388,1.261,1.2591,1.2182,1.1737],"cd":[0.05393,0.0413,0.03617,0.02374,0.01998,0.01515,0.0144,0.01151,0.01188,0.01239,0.01272,0.0131,0.01395,0.01431,0.01464,0.01521,0.01568,0.01577,0.01483,0.01395,0.01407,0.01489,0.01522,0.01896,0.02486,0.02806,0.03194,0.03733,0.0457,0.05199,0.05654,0.06643,0.07661]},"175":{"a":[-5.0,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,11.0,11.5,12.0],"cl":[-0.1345,-0.0385,0.0202,0.0774,0.1319,0.185,0.2398,0.3501,0.4037,0.4572,0.5109,0.5644,0.618,0.6717,0.7251,0.7777,0.8308,0.8834,0.9332,0.9834,1.0318,1.0578,1.1244,1.1174,1.1389,1.153,1.1689,1.2065,1.2444,1.261,1.2115,1.1662],"cd":[0.04716,0.03384,0.02569,0.0191,0.01572,0.01416,0.01349,0.01057,0.01087,0.01111,0.01146,0.01206,0.01241,0.01268,0.01331,0.01365,0.0138,0.0137,0.01272,0.01279,0.0131,0.01549,0.0147,0.02059,0.02371,0.02688,0.03062,0.03569,0.04318,0.05738,0.06764,0.07808]},"200":{"a":[-5.0,-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0],"cl":[-0.1294,-0.0894,-0.0321,0.0078,0.0734,0.1284,0.1825,0.2374,0.3481,0.4021,0.4557,0.5098,0.564,0.6182,0.6719,0.7254,0.779,0.8325,0.8834,0.9338,0.9846,1.0302,1.0484,1.1123,1.1174,1.1446,1.1607,1.1758,1.2114,1.2508,1.248,1.2091,1.1598,1.1118],"cd":[0.04417,0.039,0.03769,0.02803,0.01849,0.01495,0.01354,0.01276,0.00974,0.00996,0.01026,0.01071,0.01099,0.01128,0.0118,0.01216,0.01235,0.01242,0.01181,0.0117,0.01196,0.01257,0.01616,0.01529,0.02041,0.02293,0.02596,0.02957,0.03453,0.04217,0.05494,0.06908,0.07923,0.08975]},"225":{"a":[-5.0,-4.5,-4.0,-3.0,-2.5,-2.0,-1.5,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5],"cl":[-0.1156,-0.0899,-0.0448,0.0702,0.1263,0.1805,0.2354,0.3467,0.4006,0.4548,0.5092,0.5637,0.6179,0.6719,0.726,0.7799,0.8322,0.8827,0.9337,0.984,1.0266,1.0412,1.0999,1.1201,1.1485,1.1662,1.181,1.2152,1.2571,1.2837],"cd":[0.04958,0.03718,0.03254,0.01818,0.01451,0.01318,0.01235,0.00906,0.00932,0.0097,0.00991,0.01016,0.01055,0.01101,0.01119,0.01134,0.01126,0.0109,0.0111,0.01142,0.01246,0.01674,0.01631,0.01996,0.02237,0.02528,0.02871,0.03355,0.04177,0.04991]},"250":{"a":[-5.0,-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0],"cl":[-0.1319,-0.0869,-0.046,0.0058,0.0681,0.1247,0.1791,0.3454,0.3997,0.4542,0.5088,0.5632,0.6177,0.6721,0.7264,0.7798,0.8316,0.8828,0.9347,0.9842,1.0179,1.0367,1.0862,1.1217,1.1494,1.168,1.1848,1.2179,1.2625],"cd":[0.04532,0.03747,0.03127,0.02721,0.01817,0.0142,0.01307,0.00856,0.00896,0.00908,0.00929,0.00958,0.01011,0.01025,0.01042,0.01082,0.01025,0.01028,0.01057,0.01101,0.01305,0.01709,0.01761,0.01967,0.02213,0.02498,0.02816,0.0327,0.04185]}}};
+const MAP = [0.181,0.126,0.119,0.189,0.232,0.242,0.263,0.269,0.274,0.29,0.291,0.309,0.312,0.297,0.31,0.325,0.324,0.33,0.337,0.342,0.34,0.351,0.353,0.357,0.353,0.363,0.364,0.368,0.374,0.37,0.385,0.383,0.388,0.387,0.386,0.392,0.393,0.39,0.394,0.4,0.398,0.403,0.403,0.402,0.401,0.407,0.406,0.406,0.408,0.406];
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; }
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// Polar chart
+const svg = document.getElementById('polar');
+const RES = [50,75,100,125,150,175,200,225,250];
+let current = 150;
+const seg = document.getElementById('reSeg');
+RES.forEach(r => { const b=document.createElement('button'); b.type='button'; b.textContent=r+'k'; b.setAttribute('aria-pressed', String(r===current)); b.addEventListener('click',()=>{ current=r; seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); drawPolar(); }); seg.appendChild(b); });
+function series(foil, re){ const d=XF[foil][re]; return d.a.map((a,i)=>[a, d.cl[i]/d.cd[i]]); }
+function drawPolar(){
+  svg.replaceChildren();
+  const W=640,H=300,L=44,R=14,T=12,B=34;
+  const xmin=-6,xmax=16,ymin=-40,ymax=100;
+  const X=a=>L+(a-xmin)/(xmax-xmin)*(W-L-R), Y=v=>T+(ymax-v)/(ymax-ymin)*(H-T-B);
+  const line=css('--line'), muted=css('--muted');
+  for(let v=-40; v<=100; v+=20){ el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:line,'stroke-width':v===0?1.4:1},svg); el('text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:muted},svg,v); }
+  for(let a=-5; a<=15; a+=5){ el('text',{x:X(a),y:H-12,'text-anchor':'middle','font-size':12,fill:muted},svg,a+'°'); }
+  el('text',{x:W-R,y:H-12,'text-anchor':'end','font-size':12,fill:muted},svg,'');
+  const out=[];
+  [['4412','--cobalt'],['4415','--copper']].forEach(([f,c])=>{
+    const s=series(f,current).filter(p=>p[0]>=xmin&&p[0]<=xmax);
+    el('path',{d:s.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(Math.max(ymin,Math.min(ymax,p[1]))).toFixed(1)).join(' '),fill:'none',stroke:css(c),'stroke-width':2.4,'stroke-linejoin':'round'},svg);
+    let best=s[0]; s.forEach(p=>{ if(p[1]>best[1]) best=p; });
+    el('circle',{cx:X(best[0]),cy:Y(best[1]),r:5,fill:css('--card'),stroke:css(c),'stroke-width':2.4},svg);
+    const clmax=Math.max(...XF[f][current].cl);
+    out.push(`<div><b style="color:${css(c)}">${best[1].toFixed(1)}</b>NACA ${f}: best L/D at ${best[0]}°, Cl max ${clmax.toFixed(2)}</div>`);
+  });
+  el('text',{x:L+4,y:T+12,'font-size':12,fill:muted},svg,'L/D, Re '+current+',000');
+  document.getElementById('readout').innerHTML=out.join('');
+}
+drawPolar();
+
+// mAP sparkline
+(function(){
+  const s=document.getElementById('spark'); const W=520,H=150,L=34,R=10,T=10,B=26;
+  const X=i=>L+i/(MAP.length-1)*(W-L-R), Y=v=>T+(0.45-v)/0.45*(H-T-B);
+  const line=css('--line'), muted=css('--muted'), c=css('--cobalt');
+  [0,0.1,0.2,0.3,0.4].forEach(v=>{ el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:line},s); el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:muted},s,v.toFixed(1)); });
+  [1,10,20,30,40,50].forEach(e=>el('text',{x:X(e-1),y:H-6,'text-anchor':'middle','font-size':11,fill:muted},s,e));
+  const d=MAP.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+  el('path',{d:d+` L${X(MAP.length-1)} ${Y(0)} L${X(0)} ${Y(0)} Z`,fill:c,opacity:.12},s);
+  el('path',{d,fill:'none',stroke:c,'stroke-width':2.2,'stroke-linejoin':'round'},s);
+  el('circle',{cx:X(MAP.length-1),cy:Y(MAP[MAP.length-1]),r:4.5,fill:c},s);
+  el('text',{x:X(MAP.length-1)-8,y:Y(MAP[MAP.length-1])-10,'text-anchor':'end','font-size':12,'font-weight':700,fill:css('--ink')},s,'0.41 at epoch 50');
+})();
+
+// Redraw charts when the theme changes
+const mq=matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener && mq.addEventListener('change',()=>drawPolar());
+
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent='Copied'; }catch(e){ b.textContent='Select to copy'; }
+  setTimeout(()=>{ b.textContent='Copy'; },1800);
+}));
+</script>
+</body>
+</html>
